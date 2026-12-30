@@ -42,9 +42,18 @@ python -m pip install -e ".[dev]"
 python -m jarvis
 ```
 
-The process loads configuration and reports that Jarvis is not fully implemented yet. It does not print tokens, database passwords, or other secret values.
+The process loads configuration, writes structured JSON logs to stdout and `logs/jarvis.jsonl`, and reports that Jarvis is not fully implemented yet. It does not print tokens, database passwords, or other secret values.
 
 If a required setting is missing or still a placeholder, startup fails with the field names only.
+
+Inspect logs with:
+
+```bash
+python -m jarvis.logging --list-requests
+python -m jarvis.logging --request-id REQUEST_ID
+```
+
+See [`logging.md`](logging.md) for the event catalog, request summaries, and the other CLI filters.
 
 ## Developer commands
 
@@ -56,6 +65,8 @@ If a required setting is missing or still a placeholder, startup fails with the 
 | Type check | `python -m mypy src tests` |
 | Unit tests | `python -m pytest tests/unit` |
 | Integration tests | `python -m pytest tests/integration` |
+| Inspect logs | `python -m jarvis.logging --list-requests` |
+| Recover one request | `python -m jarvis.logging --request-id REQUEST_ID` |
 
 Integration tests are reserved for later database work. Until those tests exist, the integration command collects nothing.
 

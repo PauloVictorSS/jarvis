@@ -53,7 +53,7 @@ jarvis/
 | `src/jarvis/__main__.py` | `python -m jarvis` entry point. |
 | `src/jarvis/app.py` | Composition root. Loads settings and starts the process. |
 | `src/jarvis/config.py` | Typed settings from environment variables. |
-| `src/jarvis/logging/` | Structured logging, correlation, redaction, log inspection CLI. |
+| `src/jarvis/logging/` | Structured JSON logging, correlation, redaction, and `python -m jarvis.logging`. |
 | `src/jarvis/domain/` | Memory items, reminders, conversation turns, internal requests and replies. |
 | `src/jarvis/db/` | Engine, sessions, migration helpers. |
 | `src/jarvis/memory/` | Persistence of source records, derived memory, history, conversation. |
