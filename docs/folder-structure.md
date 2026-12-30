@@ -8,7 +8,7 @@ jarvis/
 ├── IMPLEMENTATION.md
 ├── README.md
 ├── LICENSE
-├── pyproject.toml              # Step 1
+├── pyproject.toml
 ├── .env.example
 ├── .gitignore
 ├── .cursorignore
@@ -39,7 +39,7 @@ jarvis/
 | `.env.example` | Placeholder environment variables only. Safe to commit. |
 | `.gitignore` | Keeps secrets, virtualenvs, logs, dumps, coverage, and IDE noise out of git. |
 | `.cursorignore` | Keeps the same private files out of Cursor's readable set. Uses gitignore syntax. |
-| `pyproject.toml` | Python package metadata. Added in Step 1. |
+| `pyproject.toml` | Python package metadata, pinned dependencies, and tool config. |
 | `docker-compose.yml` | Local PostgreSQL + pgvector. Added in Step 5. |
 | `alembic.ini` | Migration config. Added in Step 5. |
 
@@ -49,7 +49,9 @@ jarvis/
 
 | Path | Role |
 | --- | --- |
-| `src/jarvis/app.py` | Composition root. |
+| `src/jarvis/__init__.py` | Package version. |
+| `src/jarvis/__main__.py` | `python -m jarvis` entry point. |
+| `src/jarvis/app.py` | Composition root. Loads settings and starts the process. |
 | `src/jarvis/config.py` | Typed settings from environment variables. |
 | `src/jarvis/logging/` | Structured logging, correlation, redaction, log inspection CLI. |
 | `src/jarvis/domain/` | Memory items, reminders, conversation turns, internal requests and replies. |

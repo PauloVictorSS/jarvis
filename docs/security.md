@@ -19,7 +19,7 @@ If a new secret file or private runtime path appears, update both `.gitignore` a
 
 ## Local and CI checks
 
-`scripts/check-secrets.sh` refuses `.env`, credential files, dumps, private logs, backup files, and obvious secret values.
+`scripts/check-secrets.sh` refuses `.env`, credential files, dumps, private logs, backup files, and obvious secret values. Synthetic database URLs in unit tests are allowed; live provider tokens and private keys are not.
 
 - Local install: `bash scripts/install-git-hooks.sh`
 - The pre-commit hook runs the staged-file check.

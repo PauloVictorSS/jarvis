@@ -1,0 +1,66 @@
+# Setup
+
+Jarvis is a Python 3.12+ project. These commands are the stable local entry points. Later CI must call the same commands.
+
+## Prerequisites
+
+- Python 3.12 or newer
+- Git
+- A local `.env` copied from [`.env.example`](../.env.example)
+
+Copy the example file and replace every placeholder with a real local value. Never commit `.env`.
+
+```bash
+cp .env.example .env
+```
+
+On Windows, the same copy can be done from Git Bash or by duplicating the file in the editor.
+
+Install the local secret-scan hook once per clone:
+
+```bash
+bash scripts/install-git-hooks.sh
+```
+
+## Install
+
+From the repository root:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtualenv (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on Unix), then install the package with development tools:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+## Run
+
+```bash
+python -m jarvis
+```
+
+The process loads configuration and reports that Jarvis is not fully implemented yet. It does not print tokens, database passwords, or other secret values.
+
+If a required setting is missing or still a placeholder, startup fails with the field names only.
+
+## Developer commands
+
+| Task | Command |
+| --- | --- |
+| Install | `python -m pip install -e ".[dev]"` |
+| Format check | `python -m ruff format --check src tests` |
+| Lint | `python -m ruff check src tests` |
+| Type check | `python -m mypy src tests` |
+| Unit tests | `python -m pytest tests/unit` |
+| Integration tests | `python -m pytest tests/integration` |
+
+Integration tests are reserved for later database work. Until those tests exist, the integration command collects nothing.
+
+Default tests must not call paid APIs. Live tests stay behind `JARVIS_LIVE_TESTS=1` and are not part of the default command.
+
+## Configuration
+
+Settings come from environment variables and, for local development, from `.env`. See [`configuration.md`](configuration.md).

@@ -9,6 +9,8 @@ Start with the product foundation in [`../PROJECT.md`](../PROJECT.md) and the bu
 | File | Purpose |
 | --- | --- |
 | [`folder-structure.md`](folder-structure.md) | What lives in each directory and why |
+| [`setup.md`](setup.md) | Local install, env vars, and developer commands |
+| [`configuration.md`](configuration.md) | Settings, secrets, defaults, timezone, models |
 | [`security.md`](security.md) | Public-repo rules, secrets, dumps, logs, and leak response |
 | [`ci-cd.md`](ci-cd.md) | Checks on every commit, later CI/CD, and release intent |
 | [`decisions/0000-template.md`](decisions/0000-template.md) | Template for recording open choices after they are made |
@@ -18,8 +20,6 @@ Start with the product foundation in [`../PROJECT.md`](../PROJECT.md) and the bu
 | File | Purpose |
 | --- | --- |
 | `architecture.md` | Components, fast path, background path, request flow |
-| `setup.md` | Local install, env vars, Docker, first run |
-| `configuration.md` | Settings, secrets, defaults, timezone, models |
 | `logging.md` | Event catalog, correlation, redaction, how to debug |
 | `testing.md` | Suites, markers, fakes, live-test gates, coverage |
 | `memory.md` | Memory model, source vs derived records, validity |

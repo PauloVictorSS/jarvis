@@ -6,7 +6,25 @@ Jarvis is a personal assistant and second brain for daily phone use.
 - Ordered build steps: [`IMPLEMENTATION.md`](IMPLEMENTATION.md)
 - Feature and architecture docs: [`docs/`](docs/)
 
-The backend is not implemented yet. This repository currently holds the public project skeleton, ignore rules, and the secret-hygiene baseline.
+The process can load configuration. Conversation, memory, Telegram, and voice are not implemented yet.
+
+## Local setup
+
+1. Copy [`.env.example`](.env.example) to `.env` and replace the placeholders.
+2. Create a virtualenv and install the package:
+
+```bash
+python -m venv .venv
+python -m pip install -e ".[dev]"
+```
+
+3. Start the process:
+
+```bash
+python -m jarvis
+```
+
+Developer commands for lint, types, and tests are listed in [`docs/setup.md`](docs/setup.md). Settings are listed in [`docs/configuration.md`](docs/configuration.md).
 
 ## Where things belong
 
@@ -20,4 +38,4 @@ The backend is not implemented yet. This repository currently holds the public p
 | Secrets | local `.env`, copied from [`.env.example`](.env.example). Never commit real values. |
 | Logs and backups | `logs/` and `var/backups/`. Private runtime data. |
 
-Read [`docs/security.md`](docs/security.md) before adding any credential. Local install steps arrive with the Python package in a later implementation step.
+Read [`docs/security.md`](docs/security.md) before adding any credential.
