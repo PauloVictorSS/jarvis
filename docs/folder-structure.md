@@ -72,19 +72,19 @@ jarvis/
 
 | Path | Role |
 | --- | --- |
-| `.github/workflows/` | CI workflows. The first check refuses tracked secrets. |
+| `.github/workflows/` | CI workflows. Every commit runs the secret scan, lint, types, default tests, and coverage. |
 | `.cursor/rules/` | Persistent agent rules for imports, tests, logging, docs, tools, and secret hygiene. |
 | `.cursor/skills/` | Recurring project workflows. |
 | `docs/` | Feature and architecture documentation. |
-| `docs/decisions/` | Dated records of choices that `PROJECT.md` left open. |
+| `docs/decisions/` | Dated records of choices that `PROJECT.md` left open, including the first coverage threshold. |
 | `migrations/` | Alembic revisions. |
 | `scripts/` | Local checks and helper scripts, including the secret scan. |
 | `clients/phone/` | Dedicated phone client. The client never holds provider keys. |
-| `tests/unit/` | Fast unit tests. No paid APIs. |
-| `tests/integration/` | Local database and multi-module tests. |
-| `tests/live/` | Opt-in paid-provider smoke tests. |
-| `tests/fakes/` | Fake providers, clock, Telegram, and store helpers. |
-| `tests/fixtures/` | Portuguese message fixtures and synthetic payloads. |
+| `tests/unit/` | Fast unit tests. No paid APIs. Collected by default `pytest`. |
+| `tests/integration/` | Local database and multi-module tests. Collected by default `pytest`. |
+| `tests/live/` | Opt-in paid-provider smoke tests. Skipped unless `JARVIS_LIVE_TESTS=1`. |
+| `tests/fakes/` | Fake clock, ids, store, LLM, embeddings, STT, TTS, and Telegram helpers. |
+| `tests/fixtures/` | Portuguese message fixtures and later synthetic payloads. |
 | `tests/phone/` | Phone-client tests that do not call paid APIs. |
 | `logs/` | Runtime JSON logs. Gitignored and cursorignored except `.gitkeep`. |
 | `var/backups/` | Memory dumps. Gitignored and cursorignored except `.gitkeep`. |

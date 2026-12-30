@@ -11,6 +11,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Refuse tracked secrets and private runtime files
+        run: bash scripts/check-secrets.sh --tracked
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -28,5 +31,5 @@ jobs:
       - name: Type check
         run: python -m mypy src tests
 
-      - name: Unit tests
-        run: python -m pytest tests/unit
+      - name: Default tests and coverage
+        run: python -m pytest --cov=jarvis --cov-report=term-missing

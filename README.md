@@ -24,7 +24,7 @@ python -m pip install -e ".[dev]"
 python -m jarvis
 ```
 
-Developer commands for lint, types, and tests are listed in [`docs/setup.md`](docs/setup.md). Settings are listed in [`docs/configuration.md`](docs/configuration.md). Recent requests can be listed with `python -m jarvis.logging --list-requests`.
+Developer commands for lint, types, and tests are listed in [`docs/setup.md`](docs/setup.md). Settings are listed in [`docs/configuration.md`](docs/configuration.md). The default test command is `python -m pytest`. Live paid-provider tests stay off unless `JARVIS_LIVE_TESTS=1`. See [`docs/testing.md`](docs/testing.md). Recent requests can be listed with `python -m jarvis.logging --list-requests`.
 
 ## Where things belong
 

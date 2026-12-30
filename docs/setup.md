@@ -63,14 +63,17 @@ See [`logging.md`](logging.md) for the event catalog, request summaries, and the
 | Format check | `python -m ruff format --check src tests` |
 | Lint | `python -m ruff check src tests` |
 | Type check | `python -m mypy src tests` |
+| Default tests | `python -m pytest` |
+| Default tests and coverage | `python -m pytest --cov=jarvis --cov-report=term-missing` |
 | Unit tests | `python -m pytest tests/unit` |
 | Integration tests | `python -m pytest tests/integration` |
+| Live tests | `JARVIS_LIVE_TESTS=1 python -m pytest tests/live` |
 | Inspect logs | `python -m jarvis.logging --list-requests` |
 | Recover one request | `python -m jarvis.logging --request-id REQUEST_ID` |
 
-Integration tests are reserved for later database work. Until those tests exist, the integration command collects nothing.
+Default `pytest` runs unit tests and, later, local integration tests. It does not collect live tests. Integration tests are reserved for later database work. Until those tests exist, the integration command collects nothing.
 
-Default tests must not call paid APIs. Live tests stay behind `JARVIS_LIVE_TESTS=1` and are not part of the default command.
+Default tests must not call paid APIs. Live tests stay behind `JARVIS_LIVE_TESTS=1` and are not part of the default command. See [`testing.md`](testing.md).
 
 ## Configuration
 
