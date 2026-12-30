@@ -19,14 +19,24 @@ GitHub secret scanning and push protection are already enabled on the public rep
 
 `main` is not yet a protected branch. Required status checks should be attached as soon as this workflow exists on GitHub, without waiting for hosting. The first required check is the secret scan. Later required checks are lint, types, unit tests, coverage, and the local-database integration suite.
 
+Step 1 adds the installable package and the first code checks:
+
+- Workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
+- Commands:
+  - `python -m pip install -e ".[dev]"`
+  - `python -m ruff format --check src tests`
+  - `python -m ruff check src tests`
+  - `python -m mypy src tests`
+  - `python -m pytest tests/unit`
+- Secrets required: none
+
 ## What grows next
 
-Per-commit checks grow as soon as later steps add commands:
+Per-commit checks grow as later steps add more commands:
 
 | After step | Check to add |
 | --- | --- |
-| 1 | Installable package and developer commands for lint and type check |
-| 3 | Unit tests, coverage, live-test gate, and the same secret scan in ordinary CI |
+| 3 | Coverage threshold, live-test gate, and the same secret scan in the main CI workflow |
 | 5 | Integration tests against disposable PostgreSQL + pgvector |
 
 CI must call the same commands developers run locally. Keep those commands stable and documented when they appear.
