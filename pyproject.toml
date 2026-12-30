@@ -35,9 +35,9 @@ jarvis = "jarvis.app:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = ["-ra"]
+testpaths = ["tests/unit", "tests/integration"]
+pythonpath = ["src", "tests"]
+addopts = ["-ra", "--strict-markers"]
 markers = [
   "unit: fast unit tests that never call paid APIs",
   "integration: local database and multi-module tests",
@@ -51,6 +51,7 @@ source = ["jarvis"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+fail_under = 80
 
 [tool.ruff]
 target-version = "py312"
