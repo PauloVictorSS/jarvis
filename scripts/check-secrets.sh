@@ -97,7 +97,7 @@ looks_like_secret() {
     if ! is_placeholder_value "$password"; then
       return 0
     fi
-  done < <(grep -Eo 'postgres(ql)?://[^[:space:]]+' <<<"$content" || true)
+  done < <(grep -Eo 'postgres(ql)?://[^/@[:space:]"'\'']+:[^@[:space:]"'\'']+@[^[:space:]"'\'']+' <<<"$content" || true)
 
   return 1
 }
@@ -147,6 +147,14 @@ scan_file_content() {
   if grep -Iq . "$path" 2>/dev/null; then
     content="$(cat "$path")"
   else
+    return 0
+  fi
+
+  if [[ "$path" == tests/* ]]; then
+    if grep -Eq 'BEGIN ([A-Z0-9]+ )?PRIVATE KEY|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}' <<<"$content"; then
+      printf 'secret scan refused %s: obvious secret value\n' "$path" >&2
+      failed=1
+    fi
     return 0
   fi
 
